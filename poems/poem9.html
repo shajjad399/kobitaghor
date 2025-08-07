@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poem 9 - Kobitaghor</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: linear-gradient(135deg, #fca5a5, #fdba74);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #1e293b;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('../assets/img/heart.png') no-repeat center center/contain;
+      animation: floatHearts 10s linear infinite;
+      opacity: 0.3;
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 25%; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 40%; animation-delay: 4s; }
+    .heart:nth-child(4) { left: 60%; animation-delay: 1s; }
+    .heart:nth-child(5) { left: 75%; animation-delay: 3s; }
+
+    @keyframes floatHearts {
+      0% { bottom: -20px; transform: translateX(0); }
+      100% { bottom: 100%; transform: translateX(-30px); }
+    }
+
+    #content-container {
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      padding: 40px;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      z-index: 1;
+      position: relative;
+    }
+
+    .poem-title {
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      color: #334155;
+    }
+
+    #poem-text {
+      font-size: 1.1rem;
+      line-height: 2.1rem;
+      white-space: pre-line;
+      margin-bottom: 30px;
+    }
+
+    #animation-container img {
+      width: 120px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .next-button {
+      margin-top: 30px;
+      background-color: #a855f7; /* New purple color */
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 10px #a855f799;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .next-button:hover {
+      background-color: #7e22ce;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+
+  <div id="content-container">
+    <h1 class="poem-title">অব্যক্ত অনুভব</h1>
+    <p id="poem-text"></p>
+
+    <div id="animation-container">
+      <img src="../assets/img/9.gif" alt="Unspoken Feeling GIF" />
+    </div>
+
+    <button class="next-button" onclick="nextPoem()">Next</button>
+  </div>
+
+  <script>
+    const poemLines = [
+      "আমার মনের শেষ গভীরে,",
+      "শ্রাবণের শেষ ক্ষণে।",
+      "মিশে আছে নীরবতা,",
+      "তবু তোমাকে চাওয়ার প্রথম ভোরে—",
+      "",
+      "আমি পেয়েছি মাধবীলতা, 🤗🥰",
+      "হৃদয়ের গোপন মন্দিরে।",
+      "সেই ক্ষণ থেকে ভালোবাসা,",
+      "নিবিড় হয়েছে প্রতিক্ষণে।"
+        ];
+
+    let index = 0;
+    let line = 0;
+    let speed = 70;
+    const poemText = document.getElementById("poem-text");
+
+    function typeLine() {
+      if (line < poemLines.length) {
+        if (index < poemLines[line].length) {
+          poemText.innerHTML += poemLines[line].charAt(index);
+          index++;
+          setTimeout(typeLine, speed);
+        } else {
+          poemText.innerHTML += "<br/>";
+          line++;
+          index = 0;
+          setTimeout(typeLine, 400);
+        }
+      } else {
+        // Poem finished, wait 5 seconds then go to next
+        setTimeout(nextPoem, 5000);
+      }
+    }
+
+    function nextPoem() {
+      window.location.href = "poem10.html";
+    }
+
+    window.onload = typeLine;
+  </script>
+    <div class="hosted-by">
+  Hosted by <span>Shajjad Islam</span>
+</div>
+</body>
+</html>

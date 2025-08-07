@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poem 4 - Kobitaghor</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    #content-container {
+      max-width: 700px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+      text-align: center;
+      animation: fadeInUp 1.5s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .poem-title {
+      font-size: 2.8rem;
+      margin-bottom: 25px;
+      color: #e0c3fc;
+      text-shadow: 0 0 8px #a18cd1;
+    }
+
+    #poem-text {
+      font-size: 1.3rem;
+      line-height: 2rem;
+      white-space: pre-line;
+      color: #f3eaff;
+      margin-bottom: 30px;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+    }
+
+    #animation-container img {
+      max-width: 140px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(224, 198, 255, 0.6);
+    }
+
+    .button-group {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .next-button, .prev-button {
+      border: none;
+      padding: 12px 35px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .next-button {
+      background: #b19cd9;
+      color: #2f2a4b;
+      box-shadow: 0 0 20px #b19cd9cc;
+    }
+
+    .next-button:hover {
+      background: #9b86f5;
+      color: #1c1538;
+    }
+
+    .prev-button {
+      background: #ffd6d6;
+      color: #3f2b2b;
+      box-shadow: 0 0 20px #ffbabaac;
+    }
+
+    .prev-button:hover {
+      background: #fca6a6;
+      color: #1a0d0d;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="content-container">
+    <h1 class="poem-title">নিঃশব্দ ভালবাসা</h1>
+    <p id="poem-text"></p>
+
+    <div id="animation-container">
+      <img src="../assets/img/4.gif" alt="Silent Love Animation" />
+    </div>
+
+    <div class="button-group">
+      <button class="prev-button" onclick="prevPoem()">Previous</button>
+      <button class="next-button" onclick="nextPoem()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const poemLines = [
+      "নিঃশব্দ চোখে কথা বলে হৃদয়,",
+      "যেখানে থাকে ভালোবাসার অমল ধ্রুবতারা।",
+      "তুমি পাশে থাকো নিঃশব্দ রাতের মতো,",
+      "ভালোবাসায় ভরে ওঠে নির্জন বাতাস।",
+      "",
+      "শব্দহীন মেলবন্ধন চির অমলিন,",
+      "তুমি আর আমি, দূরত্ব নেই কোনদিন।",
+      "নীরব স্পর্শে বাঁধা ভালোবাসার গান,",
+      "চিরন্তন বাঁধনে বেঁধে রাখে প্রাণ।"
+    ];
+
+    let index = 0;
+    let line = 0;
+    let speed = 70;
+    const poemText = document.getElementById("poem-text");
+
+    function typeLine() {
+      if (line < poemLines.length) {
+        if (index < poemLines[line].length) {
+          poemText.innerHTML += poemLines[line].charAt(index);
+          index++;
+          setTimeout(typeLine, speed);
+        } else {
+          poemText.innerHTML += "<br/>";
+          line++;
+          index = 0;
+          setTimeout(typeLine, 400);
+        }
+      } else {
+        setTimeout(nextPoem, 5000); // টাইপ শেষ হলে ৫ সেকেন্ড পর পরবর্তী পেজে যাবে
+      }
+    }
+
+    function nextPoem() {
+      window.location.href = "poem5.html";
+    }
+
+    function prevPoem() {
+      window.location.href = "poem3.html";
+    }
+
+    window.onload = typeLine;
+  </script>
+    <div class="hosted-by">
+  Hosted by <span>Shajjad Islam</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ধন্যবাদ - Kobitaghor</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      font-family: 'Noto Serif Bengali', serif;
+      background: #0f2027;  /* dark teal */
+      background: linear-gradient(135deg, #2c5364, #203a43, #0f2027);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f0e7db;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Soft floating bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      animation: rise 25s linear infinite;
+      filter: blur(2px);
+      opacity: 0.6;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .bubble:nth-child(1) {
+      width: 70px; height: 70px;
+      left: 20%;
+      bottom: -80px;
+      animation-delay: 0s;
+      animation-duration: 22s;
+    }
+    .bubble:nth-child(2) {
+      width: 40px; height: 40px;
+      left: 50%;
+      bottom: -50px;
+      animation-delay: 6s;
+      animation-duration: 28s;
+    }
+    .bubble:nth-child(3) {
+      width: 60px; height: 60px;
+      left: 75%;
+      bottom: -70px;
+      animation-delay: 12s;
+      animation-duration: 26s;
+    }
+    .bubble:nth-child(4) {
+      width: 30px; height: 30px;
+      left: 10%;
+      bottom: -40px;
+      animation-delay: 8s;
+      animation-duration: 24s;
+    }
+    .bubble:nth-child(5) {
+      width: 50px; height: 50px;
+      left: 85%;
+      bottom: -60px;
+      animation-delay: 14s;
+      animation-duration: 30s;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    #container {
+      position: relative;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+      z-index: 10;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      color: #ffcb6b; /* soft gold */
+      text-shadow: 0 0 10px #ffcb6b88;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        text-shadow: 0 0 10px #ffcb6b88, 0 0 20px #ffcb6b55;
+      }
+      50% {
+        text-shadow: 0 0 20px #ffe082aa, 0 0 40px #ffe08277;
+      }
+    }
+
+    #poem-text {
+      font-size: 1.3rem;
+      line-height: 1.9;
+      min-height: 160px;
+      white-space: pre-line;
+      margin-bottom: 40px;
+      color: #e6d7b9;
+      text-shadow: 0 0 5px rgba(255, 236, 179, 0.6);
+    }
+
+    button {
+      background: #ffcb6b;
+      border: none;
+      padding: 14px 45px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      color: #3e2723;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ffcb6bbb;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #ffd54f;
+      box-shadow: 0 0 30px #ffd54fdd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating bubbles -->
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
+  <div id="container">
+    <h1>ধন্যবাদ</h1>
+    <p id="poem-text"></p>
+    <button onclick="goHome()">আবার পড়ুন</button>
+  </div>
+
+  <script>
+    const poemLines = [
+      "তুমি আমার হৃদয়ের কথা শুনেছো,",
+      "তুমি আমার নিঃশব্দ ভালোবাসার শব্দ।",
+      "এই ছোট্ট পথচলার প্রতিটি মুহূর্তে,",
+      "তোমার ভালোবাসা ছড়িয়েছে আমার জীবনে।",
+      "",
+      "যেখানে তুমি আছো, সেখানে আমি খুঁজে পাই শান্তি,",
+      "যে ভালোবাসা শুধু তোমার জন্যই জন্মেছে।",
+      "ধন্যবাদ তোমাকে — এই অসীম ভালোবাসার জন্য,",
+      "যা আমাকে জীবনের মানে শিখিয়েছে।"
+    ];
+
+    let index = 0;
+    let line = 0;
+    let speed = 40;
+    const poemText = document.getElementById("poem-text");
+
+    function typeLine() {
+      if(line < poemLines.length) {
+        if(index < poemLines[line].length) {
+          poemText.innerHTML += poemLines[line].charAt(index);
+          index++;
+          setTimeout(typeLine, speed);
+        } else {
+          poemText.innerHTML += "\n";
+          line++;
+          index = 0;
+          setTimeout(typeLine, 500);
+        }
+      }
+    }
+
+    function goHome() {
+      window.location.href = "index.html";  // আপনার ইন্ডেক্স পেজ এর ঠিকানা অনুযায়ী পরিবর্তন করবেন
+    }
+
+    window.onload = typeLine;
+  </script>
+    <div class="hosted-by">
+  Hosted by <span>Shajjad Islam</span>
+</div>
+</body>
+</html>

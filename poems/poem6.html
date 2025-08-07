@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poem 6 - Kobitaghor</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      height: 100vh;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(#ffffff22 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: move 30s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes move {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-500px, -500px); }
+    }
+
+    #content-container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .poem-title {
+      font-size: 2.8rem;
+      color: #ffccdd;
+      margin-bottom: 25px;
+    }
+
+    #poem-text {
+      font-size: 1.2rem;
+      line-height: 2rem;
+      white-space: pre-line;
+      margin-bottom: 35px;
+    }
+
+    #animation-container img {
+      width: 140px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 204, 221, 0.5);
+    }
+
+    .button-container {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .next-button,
+    .prev-button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .next-button {
+      background-color: #ff99aa;
+      color: #1e1e1e;
+    }
+
+    .next-button:hover {
+      background-color: #ff6f90;
+    }
+
+    .prev-button {
+      background-color: #99ffbb;
+      color: #1e1e1e;
+    }
+
+    .prev-button:hover {
+      background-color: #66ffaa;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="content-container">
+    <h1 class="poem-title">নীরব হাসি 🤗</h1>
+    <p id="poem-text"></p>
+
+    <div id="animation-container">
+      <img src="../assets/img/6.gif" alt="Poem GIF">
+    </div>
+
+    <div class="button-container">
+      <button class="prev-button" onclick="prevPoem()">Previous</button>
+      <button class="next-button" onclick="nextPoem()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const poemLines = [
+        "তোমায় দেখা সেই প্রথম সকাল,",
+        "ভোলা যাবে না সহস্র কাল।",
+        "আকুলতার সেই নীরব হাসিতে,",
+        "জীবন দিয়েও আমি মাতাল।",
+        "",
+        "তোমার চোখে এক স্বপ্ন ভাসে,",
+        "যার টানে মন আজো উড়ে আসে।",
+        "ভুলতে পারি না সেই একবার,",
+        "যতই বলি নিজেকে বারবার।"
+
+    ];
+
+    let index = 0;
+    let line = 0;
+    let speed = 70;
+    const poemText = document.getElementById("poem-text");
+
+    function typeLine() {
+      if (line < poemLines.length) {
+        if (index < poemLines[line].length) {
+          poemText.innerHTML += poemLines[line].charAt(index);
+          index++;
+          setTimeout(typeLine, speed);
+        } else {
+          poemText.innerHTML += "<br/>";
+          line++;
+          index = 0;
+          setTimeout(typeLine, 400);
+        }
+      } else {
+        // Poem complete, wait 5 seconds then go to next poem
+        setTimeout(nextPoem, 5000);
+      }
+    }
+
+    function nextPoem() {
+      window.location.href = "poem7.html";
+    }
+
+    function prevPoem() {
+      window.location.href = "poem5.html";
+    }
+
+    window.onload = typeLine;
+  </script>
+    <div class="hosted-by">
+  Hosted by <span>Shajjad Islam</span>
+</div>
+</body>
+</html>

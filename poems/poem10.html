@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poem 10 - Kobitaghor</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #fdf0f3, #ffe1ec);
+      font-family: 'Noto Serif Bengali', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      color: #2c2c2c;
+    }
+
+    .poem-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #c2185b;
+    }
+
+    #poem-text {
+      font-size: 1.3rem;
+      max-width: 800px;
+      line-height: 2;
+      padding: 0 20px;
+    }
+
+    #animation-container img {
+      margin-top: 30px;
+      width: 180px;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    .next-button {
+      margin-top: 40px;
+      padding: 12px 28px;
+      font-size: 16px;
+      background: #d63384;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+      box-shadow: 0 4px 10px #d6338466;
+    }
+
+    .next-button:hover {
+      background: #b82e6e;
+    }
+
+    .timer-info {
+      font-size: 0.9rem;
+      color: #8b1c4a;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="content-container">
+    <h1 class="poem-title">অসম্পুরন তুমি</h1>
+    <p id="poem-text"></p>
+
+    <!-- Optional GIF -->
+    <div id="animation-container">
+      <img src="/assets/img/10.gif" alt="Love Confession GIF" />
+    </div>
+
+    <button class="next-button" onclick="goToThankYou()">next page ☺</button>
+    <div class="timer-info" id="timer-info"></div>
+  </div>
+
+  <script>
+    const poemLines = [
+      "তুমি আমার সমাপ্ত গল্পের, 📖",  
+      "অসমাপ্ত এক অনির্বাণ।🔥 ", 
+      "কিছু দূর পেরোলেই, 🚶 ", 
+      "টের পাই মনে পিছুটান।💭",  
+      "",  
+      "চোখে রেখে স্বপ্নপুরী, 🌈 ", 
+      "চলে গেলে নিরুদ্দেশ।🌫️  ",
+      "তবুও তুমি বেঁচে আছো, ❤️",
+      "হৃদয়ের প্রতিটা রন্ধ্রে বেশ।💓"
+
+    ];
+
+    let index = 0;
+    let line = 0;
+    let speed = 60;
+    const poemText = document.getElementById("poem-text");
+    const timerInfo = document.getElementById("timer-info");
+
+    function typeLine() {
+      if (line < poemLines.length) {
+        if (index < poemLines[line].length) {
+          poemText.innerHTML += poemLines[line].charAt(index);
+          index++;
+          setTimeout(typeLine, speed);
+        } else {
+          poemText.innerHTML += "<br/>";
+          line++;
+          index = 0;
+          setTimeout(typeLine, 500);
+        }
+      } else {
+        startAutoRedirect();
+      }
+    }
+
+    function startAutoRedirect() {
+      let seconds = 10;
+      timerInfo.innerText = `৫ সেকেন্ড পরে পরবর্তী পাতায় নিয়ে যাওয়া হবে...`;
+      const countdown = setInterval(() => {
+        seconds--;
+        if (seconds > 0) {
+          timerInfo.innerText = `${seconds} সেকেন্ড বাকি...`;
+        } else {
+          clearInterval(countdown);
+          goToThankYou();
+        }
+      }, 1000);
+    }
+
+    function goToThankYou() {
+      window.location.href = "../thankyou.html";
+    }
+
+    window.onload = typeLine;
+  </script>
+    <div class="hosted-by">
+  Hosted by <span>Shajjad Islam</span>
+</div>
+</body>
+</html>

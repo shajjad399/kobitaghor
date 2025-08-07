@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poem 3 - Kobitaghor</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: linear-gradient(to top right, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 2rem;
+    }
+
+    #content-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 35px 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 750px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+      text-align: center;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .poem-title {
+      font-size: 2.1rem;
+      margin-bottom: 20px;
+      color: #ffcfe7;
+      text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.2);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    .poem-text {
+      font-size: 1.15rem;
+      line-height: 2rem;
+      white-space: pre-line;
+      color: #f3f3f3;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    #animation-container {
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+
+    #animation-container img {
+      max-width: 100px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .navigation-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.75rem 2.2rem;
+      font-size: 1.05rem;
+      transition: background 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    button.prev-button {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.7);
+    }
+
+    button.next-button {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.7);
+    }
+
+    button.prev-button:hover {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      transform: scale(1.07);
+      box-shadow: 0 8px 25px rgba(236, 72, 153, 0.9);
+    }
+
+    button.next-button:hover {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      transform: scale(1.07);
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div id="content-container">
+    <h1 class="poem-title">স্বপ্নীল ছোঁয়া</h1>
+    <p id="poem-text" class="poem-text"></p>
+
+    <div id="animation-container">
+      <img src="../assets/img/3.gif" alt="Poem Animation" />
+    </div>
+
+    <div class="navigation-container">
+      <button class="prev-button" onclick="prevPoem()">Previous</button>
+      <button class="next-button" onclick="nextPoem()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const poemLines = [
+      "চোখে চোখে কথা হয় যেন সুধার স্পর্শ,",
+      "নীরবই বলে সে ভালোবাসার অর্থ।",
+      "তোমার চোখের জল, আমার হাসির গান,",
+      "দুটি দৃষ্টিতে মিলেমিশে যায় প্রাণ।",
+      "",
+      "নিভৃতে বয়ে চলে প্রেমের অনুভূতি,",
+      "চোখে চাহনি বাঁধে মনের সবোটি স্মৃতি।",
+      "কথা নেই ভাষায়, শুধু চোখের ভাষা,",
+      "বুঝে যায় অন্তর, বোঝে যায় আশা।"
+     ];
+
+    let index = 0;
+    let line = 0;
+    let speed = 70;
+    const poemText = document.getElementById("poem-text");
+    let typingFinished = false;
+    let autoNextTimeout;
+
+    function typeLine() {
+      if (line < poemLines.length) {
+        if (index < poemLines[line].length) {
+          poemText.innerHTML += poemLines[line].charAt(index);
+          index++;
+          setTimeout(typeLine, speed);
+        } else {
+          poemText.innerHTML += "<br/>";
+          line++;
+          index = 0;
+          setTimeout(typeLine, 400);
+        }
+      } else {
+        if (!typingFinished) {
+          typingFinished = true;
+          autoNextTimeout = setTimeout(() => {
+            nextPoem();
+          }, 5000);
+        }
+      }
+    }
+
+    function prevPoem() {
+      clearTimeout(autoNextTimeout);
+      window.location.href = "poem2.html";
+    }
+
+    function nextPoem() {
+      clearTimeout(autoNextTimeout);
+      window.location.href = "poem4.html";
+    }
+
+    window.onload = typeLine;
+  </script>
+    <div class="hosted-by">
+  Hosted by <span>Shajjad Islam</span>
+</div>
+</body>
+</html>

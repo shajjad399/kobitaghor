@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poem 1 - Kobitaghor</title>
+  
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div id="container">
+<!-- Existing content container -->
+<div id="content-container">
+  <h1 class="poem-title">হৃদয়ের স্পন্দন </h1>
+  <p id="poem-text" class="poem-text"></p>
+
+  <!-- Animation container -->
+  <div id="animation-container">
+    <img src="/assets/img/1.gif" alt="Heart Beat Animation" />
+  </div>
+
+  <button class="next-button" onclick="nextPoem()">Next</button>
+</div>
+  <script>
+    const poemLines = [
+      "চাঁদের আলোর নীড়ে তোমার হাসি 🌙😊,",
+      "মন ভরে ওঠে অনন্তবাসি 💫✨।",
+      "তুমি ছুঁয়ে গেলে হারিয়ে যাই 🤗💭,",
+      "স্বপ্নের ঢেউয়ে ভেসে যাই 🌊💭।",
+      "",
+      "তোমার চোখে যে মেঘেরা খেলে ☁️👀,",
+      "আমার প্রাণে নতুন গান জাগে 🎶❤️।",
+      "তুমি থাকো কাছে যতদিন 🤝💞,",
+      "তবুও হৃদয়ে থেকে যাবা চিরদিন 🌹💖।" 
+
+    ];
+
+     let index = 0;
+    let line = 0;
+    let speed = 60;
+    const poemText = document.getElementById("poem-text");
+    let typingFinished = false;
+    let autoNextTimeout;
+
+    function typeLine() {
+      if (line < poemLines.length) {
+        if (index < poemLines[line].length) {
+          poemText.innerHTML += poemLines[line].charAt(index);
+          index++;
+          setTimeout(typeLine, speed);
+        } else {
+          poemText.innerHTML += "<br/>";
+          line++;
+          index = 0;
+          setTimeout(typeLine, 400);
+        }
+      } else {
+        // টাইপিং শেষ হলে 5 সেকেন্ড পর নেক্সট পেজে যাবে
+        if (!typingFinished) {
+          typingFinished = true;
+          autoNextTimeout = setTimeout(() => {
+            nextPoem();
+          }, 5000);
+        }
+      }
+    }
+
+    function prevPoem() {
+      clearTimeout(autoNextTimeout);
+      window.location.href = "about.html";
+    }
+
+    function nextPoem() {
+      clearTimeout(autoNextTimeout);
+      window.location.href = "poem2.html";
+    }
+
+    window.onload = typeLine;
+  </script>
+    <div class="hosted-by">
+  Hosted by <span>Shajjad Islam</span>
+</div>
+
+</body>
+</html>
